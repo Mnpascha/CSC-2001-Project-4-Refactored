@@ -76,6 +76,20 @@ public final class VirtualWorld extends PApplet {
             System.out.println(entity.getId() + ": " + entity.getClass());
         }
 
+        List<PImage> frames = imageStore.getImageList(Explosion.EXPLOSION_KEY);
+        double actionPeriod = 1.0;
+        double animationPeriod = 0.1;
+        Explosion explosion = new Explosion(
+                "explosion",
+                pressed,
+                frames,
+                actionPeriod,
+                animationPeriod
+        );
+
+        world.tryAddEntity(explosion);
+        explosion.scheduleActions(scheduler, world, imageStore);
+
     }
 
     public void scheduleActions(WorldModel world, EventScheduler scheduler, ImageStore imageStore) {

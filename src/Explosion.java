@@ -4,23 +4,18 @@ import java.util.List;
 
 public class Explosion extends ActiveAnimatedEntity{
 
-    public static final String VOLCANO_KEY = "house";
-    public static final double ANIMATION_PERIOD = 2.0;
-    public static final double ACTION_PERIOD = 0.0;
-    public static final int VOLCANO_NUM_PROPERTIES = 1;
+    public static final String EXPLOSION_KEY = "explosion";
+    public static final int ANIMATION_PERIOD = 0;
+    public static final int ACTION_PERIOD = 1;
+    public static final int EXPLOSION_NUM_PROPERTIES = 2;
 
     public Explosion(String id, Point position, List<PImage> images, double actionPeriod, double animationPeriod) {
-        super(id, position, images, ACTION_PERIOD, ANIMATION_PERIOD);
+        super(id, position, images, actionPeriod, animationPeriod);
 
-    }
-
-    @Override
-    public double getAnimationPeriod() {
-        return ANIMATION_PERIOD;
     }
 
     @Override
     public void executeActivity(WorldModel world, ImageStore imageStore, EventScheduler scheduler) {
-
+        world.removeEntity(scheduler, this);
     }
 }

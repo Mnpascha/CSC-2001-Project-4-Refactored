@@ -115,6 +115,16 @@ public final class WorldModel {
         }
     }
 
+    public static void parseExplosion(WorldModel world, String[] properties, Point pt, String id, ImageStore imageStore){
+        if (properties.length == Explosion.EXPLOSION_NUM_PROPERTIES){
+            Entity entity = new Explosion(id, pt, imageStore.getImageList(Explosion.EXPLOSION_KEY),
+                    Double.parseDouble(properties[Explosion.ACTION_PERIOD]), Double.parseDouble(properties[Explosion.ANIMATION_PERIOD]));
+            world.tryAddEntity(entity);
+        } else{
+            throw new IllegalArgumentException(String.format("%s requires %d properties when parsing", Explosion.EXPLOSION_KEY, Explosion.EXPLOSION_NUM_PROPERTIES));
+        }
+    }
+
     public static void parseFairy(WorldModel world, String[] properties, Point pt, String id, ImageStore imageStore) {
         if (properties.length == Fairy.FAIRY_NUM_PROPERTIES) {
             Entity entity = new Fairy(id, pt, imageStore.getImageList(Fairy.FAIRY_KEY),
@@ -198,6 +208,7 @@ public final class WorldModel {
                 case Tree.TREE_KEY -> parseTree(this, properties, pt, id, imageStore);
                 case Sapling.SAPLING_KEY -> parseSapling(this, properties, pt, id, imageStore);
                 case Stump.STUMP_KEY -> parseStump(this, properties, pt, id, imageStore);
+                case Explosion.EXPLOSION_KEY -> parseExplosion(this, properties, pt, id, imageStore);
                 default -> throw new IllegalArgumentException("Entity key is unknown");
             }
         }else{
