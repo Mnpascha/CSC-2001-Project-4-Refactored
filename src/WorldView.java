@@ -33,8 +33,17 @@ public final class WorldView {
 
             if (this.viewport.contains(pos)) {
                 Point viewPoint = this.viewport.worldToViewport(pos.x, pos.y);
-                this.screen.image(entity.getCurrentImage(), viewPoint.x * this.tileWidth, viewPoint.y * this.tileHeight);
-            }
+                PImage image = entity.getCurrentImage();
+                float x = viewPoint.x * this.tileWidth;
+                float y = viewPoint.y * this.tileHeight;
+
+                if (entity instanceof Explosion explosion) {
+                    Point offset = explosion.getClickOffset();
+                    x += offset.x - image.width / 2.0f;
+                    y += offset.y - image.height / 2.0f;
+                }
+
+                this.screen.image(image, x, y);            }
         }
     }
 

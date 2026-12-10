@@ -118,7 +118,7 @@ public final class WorldModel {
     public static void parseExplosion(WorldModel world, String[] properties, Point pt, String id, ImageStore imageStore){
         if (properties.length == Explosion.EXPLOSION_NUM_PROPERTIES){
             Entity entity = new Explosion(id, pt, imageStore.getImageList(Explosion.EXPLOSION_KEY),
-                    Double.parseDouble(properties[Explosion.ACTION_PERIOD]), Double.parseDouble(properties[Explosion.ANIMATION_PERIOD]));
+                    Double.parseDouble(properties[Explosion.ACTION_PERIOD]), Double.parseDouble(properties[Explosion.ANIMATION_PERIOD]), new Point(VirtualWorld.TILE_WIDTH / 2, VirtualWorld.TILE_HEIGHT / 2));
             world.tryAddEntity(entity);
         } else{
             throw new IllegalArgumentException(String.format("%s requires %d properties when parsing", Explosion.EXPLOSION_KEY, Explosion.EXPLOSION_NUM_PROPERTIES));

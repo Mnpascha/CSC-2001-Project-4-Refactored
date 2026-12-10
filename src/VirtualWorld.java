@@ -75,9 +75,18 @@ public final class VirtualWorld extends PApplet {
             Entity entity = entityOptional.get();
             System.out.println(entity.getId() + ": " + entity.getClass());
         }
-        if(world.isOccupied(pressed)){
-            world.removeEntityAt(pressed);
+
+        for (int dy = -1; dy <= 1; dy++) {
+            for (int dx = -1; dx <= 1; dx++) {
+                Point target = new Point(pressed.x + dx, pressed.y + dy);
+
+                world.getOccupant(target).ifPresent(entity ->
+                        world.removeEntity(scheduler, entity)
+                );
+            }
         }
+
+
         List<PImage> frames = imageStore.getImageList(Explosion.EXPLOSION_KEY);
         double actionPeriod = 1.0;
         double animationPeriod = 0.1;
@@ -86,7 +95,8 @@ public final class VirtualWorld extends PApplet {
                 pressed,
                 frames,
                 actionPeriod,
-                animationPeriod
+                animationPeriod,
+                new Point(mouseX % TILE_WIDTH, mouseY % TILE_HEIGHT)
         );
         world.tryAddEntity(explosion);
         explosion.scheduleActions(scheduler, world, imageStore);
