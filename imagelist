@@ -14,6 +14,14 @@ dirt_vert_right images/dirt_vert_left.png
 dirt_bot_left_corner images/dirt_bot_left_corner.png
 dirt_bot_right_up images/dirt_bot_right_up.png
 dirt_vert_left_bot images/dirt_vert_left_bot.png
+darkFairy images/darkFairy0.png
+darkFairy images/darkFairy1.png
+darkFairy images/darkFairy2.png
+darkFairy images/darkFairy3.png
+darkFairy images/darkFairy4.png
+darkFairy images/darkFairy5.png
+darkFairy images/darkFairy6.png
+darkFairy images/darkFairy7.png
 bridge images/bridge.png
 tree images/tree0.png
 tree images/tree1.png

@@ -135,6 +135,16 @@ public final class WorldModel {
         }
     }
 
+    public static void parseDarkFairy(WorldModel world, String[] properties, Point pt, String id, ImageStore imageStore) {
+        if (properties.length == DarkFairy.DARK_FAIRY_NUM_PROPERTIES) {
+            Entity entity = new DarkFairy(id, pt, imageStore.getImageList(Fairy.FAIRY_KEY),
+                    Double.parseDouble(properties[DarkFairy.DARK_FAIRY_ACTION_PERIOD]), Double.parseDouble(properties[DarkFairy.DARK_FAIRY_ANIMATION_PERIOD]));
+            world.tryAddEntity(entity);
+        }else{
+            throw new IllegalArgumentException(String.format("%s requires %d properties when parsing", Fairy.FAIRY_KEY, Fairy.FAIRY_NUM_PROPERTIES));
+        }
+    }
+
     public static void parseTree(WorldModel world, String[] properties, Point pt, String id, ImageStore imageStore) {
         if (properties.length == Tree.TREE_NUM_PROPERTIES) {
             Entity entity = new Tree(id, pt, imageStore.getImageList(Tree.TREE_KEY),
@@ -204,6 +214,7 @@ public final class WorldModel {
                 case Obstacle.OBSTACLE_KEY -> parseObstacle(this, properties, pt, id, imageStore);
                 case Dude.DUDE_KEY -> parseDude(this, properties, pt, id, imageStore);
                 case Fairy.FAIRY_KEY -> parseFairy(this, properties, pt, id, imageStore);
+                case DarkFairy.DARK_FAIRY_KEY -> parseDarkFairy(this, properties, pt, id, imageStore);
                 case House.HOUSE_KEY -> parseHouse(this, properties, pt, id, imageStore);
                 case Tree.TREE_KEY -> parseTree(this, properties, pt, id, imageStore);
                 case Sapling.SAPLING_KEY -> parseSapling(this, properties, pt, id, imageStore);

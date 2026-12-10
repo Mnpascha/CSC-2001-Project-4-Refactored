@@ -34,6 +34,7 @@ public final class VirtualWorld extends PApplet {
     private  WorldModel world;
     private  WorldView view;
     private  EventScheduler scheduler;
+    private int nextClickedFairyId;
 
     public void settings() {
         size(VIEW_WIDTH, VIEW_HEIGHT);
@@ -69,6 +70,9 @@ public final class VirtualWorld extends PApplet {
     public void mousePressed() {
         Point pressed = mouseToPoint();
         System.out.println("CLICK! " + pressed.x + ", " + pressed.y);
+        if (!world.withinBounds(pressed)) {
+            return;
+        }
 
         Optional<Entity> entityOptional = world.getOccupant(pressed);
         if (entityOptional.isPresent()) {
@@ -86,7 +90,6 @@ public final class VirtualWorld extends PApplet {
             }
         }
 
-
         List<PImage> frames = imageStore.getImageList(Explosion.EXPLOSION_KEY);
         double actionPeriod = 1.0;
         double animationPeriod = 0.1;
@@ -101,6 +104,34 @@ public final class VirtualWorld extends PApplet {
         world.tryAddEntity(explosion);
         explosion.scheduleActions(scheduler, world, imageStore);
 
+        List<PImage> dfFrames = imageStore.getImageList(DarkFairy.DARK_FAIRY_KEY);
+        Point fairyPosition = null;
+        search:
+        for (int dy = -1; dy <= 1; dy++) {
+            for (int dx = -1; dx <= 1; dx++) {
+                if (dx == 0 && dy == 0) {
+                    continue;
+                }
+
+                Point candidate = new Point(pressed.x + dx, pressed.y + dy);
+                if (world.withinBounds(candidate)) {
+                    fairyPosition = candidate;
+                    break search;
+                }
+            }
+        }
+
+        if (fairyPosition != null) {
+            DarkFairy newFairy = new DarkFairy(
+                    DarkFairy.DARK_FAIRY_KEY + "_" + nextClickedFairyId++,
+                    fairyPosition,
+                    dfFrames,
+                    0.6,
+                    0.25
+            );
+            world.tryAddEntity(newFairy);
+            newFairy.scheduleActions(scheduler, world, imageStore);
+        }
     }
 
     public void scheduleActions(WorldModel world, EventScheduler scheduler, ImageStore imageStore) {
