@@ -10,6 +10,7 @@ public class Explosion extends ActiveAnimatedEntity{
     public static final int EXPLOSION_NUM_PROPERTIES = 2;
     private final Point clickOffset;
 
+    /* An explosion animation that deletes all entities within a one-tile radius */
     public Explosion(String id, Point position, List<PImage> images, double actionPeriod, double animationPeriod, Point clickOffset) {
         super(id, position, images, actionPeriod, animationPeriod);
         this.clickOffset = clickOffset;
